@@ -1,0 +1,13 @@
+## Architecture Recommendation
+
+For a fast-growing food delivery startup handling GPS logs, customer reviews, transactions, and images, a Data Lake would be the best choice.
+
+Firstly, the system deals with multiple types of data such as structured (transactions), semi-structured (reviews), and unstructured (images). A Data Lake can store all these formats in their raw form without requiring strict schema design.
+
+Secondly, the volume of data is continuously growing. GPS logs and user interactions generate large-scale data, and Data Lakes are designed to handle massive data efficiently with high scalability.
+
+Thirdly, flexibility is important. A Data Lake allows data scientists and analysts to process and analyze data in different ways, supporting machine learning and real-time analytics.
+
+In comparison, a Data Warehouse is suitable for structured and cleaned data but lacks flexibility for raw and diverse data types. A Data Lakehouse combines both but may be more complex to implement.
+
+Therefore, a Data Lake is the most suitable architecture for this use case due to its scalability, flexibility, and ability to handle diverse data formats.

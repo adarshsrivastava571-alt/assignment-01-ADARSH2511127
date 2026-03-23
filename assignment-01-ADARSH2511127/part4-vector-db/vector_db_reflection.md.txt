@@ -1,0 +1,17 @@
+## Vector DB Use Case
+
+A traditional keyword-based database search would not be sufficient for a law firm dealing with large 500-page contracts. 
+
+Keyword search relies on exact word matching, which means it may fail to capture the true meaning or context of a query. 
+
+Legal documents often use complex language, synonyms, and varied phrasing, making keyword-based searches inefficient and incomplete.
+
+For example, a query like "termination clauses" might not return relevant results if the document uses alternative terms such as "contract cancellation conditions.
+
+" This limitation reduces the accuracy and usefulness of the search system.
+
+A vector database, on the other hand, uses embeddings to understand the semantic meaning of text. It converts both the query and document content into numerical vectors, allowing the system to compare meanings rather than exact words. This enables more accurate and context-aware search results.
+
+In this system, contracts can be broken into smaller sections, and each section can be stored as a vector. When a lawyer asks a question, the system converts the query into a vector and finds the most similar sections in the database.
+
+Therefore, a vector database plays a crucial role in improving search quality, making it faster, more accurate, and more efficient for legal document analysis.

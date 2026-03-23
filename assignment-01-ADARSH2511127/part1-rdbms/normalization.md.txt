@@ -1,0 +1,47 @@
+## Anomaly Analysis
+
+### Insert Anomaly
+We cannot insert a new product without creating an order because product information is stored together with order details.
+
+### Update Anomaly
+If a product price needs to be updated, it must be changed in multiple rows. If any row is missed, it will lead to inconsistent data.
+
+### Delete Anomaly
+If an order is deleted, the related customer and product information may also be lost, even if we want to keep that data.
+
+
+
+## Normalization
+
+### First Normal Form (1NF)
+In 1NF, all columns contain atomic (single) values and there are no repeating groups.
+In the given dataset, each row represents a single order with individual values, so it satisfies 1NF.
+
+### Second Normal Form (2NF)
+In 2NF, the table must be in 1NF and all non-key attributes must depend on the whole primary key.
+In the dataset, customer and product details depend only on part of the data (like Customer_ID or Product_ID), not the entire order.
+So, we separate the table into:
+- Orders table
+- Customers table
+- Products table
+
+### Third Normal Form (3NF)
+In 3NF, the table must be in 2NF and should not have transitive dependency.
+For example, customer details should not depend on order details.
+So, we remove indirect dependencies by keeping:
+- Customer data in Customers table
+- Product data in Products table
+- Order data in Orders table
+
+
+## Normalization Justification
+
+Normalization is not over-engineering but a necessary step to maintain data consistency and avoid anomalies. In the given dataset, all information such as customer details, product details, and order data are stored in a single table. This leads to multiple problems.
+
+For example, the same product appears in multiple rows. If the price of a product changes, it must be updated in all rows. If one row is missed, it leads to inconsistent data. Similarly, if a customer places multiple orders, their information is repeated multiple times, increasing redundancy.
+
+Another issue is deletion. If an order is deleted and it was the only order of a customer, all customer details are lost. This is a delete anomaly. Also, inserting new products without creating an order is not possible, which is an insert anomaly.
+
+By normalizing the data into separate tables such as Customers, Products, Orders, and Order_Details, we remove redundancy and ensure data integrity. Each table stores only relevant information, and relationships are maintained using keys.
+
+Therefore, normalization improves data accuracy, reduces duplication, and makes the database more efficient and reliable.

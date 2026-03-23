@@ -1,0 +1,13 @@
+## ETL Decisions
+
+### Decision 1 – Date Format Standardization
+Problem: The raw data contained inconsistent date formats such as DD-MM-YYYY and MM/DD/YYYY, which makes analysis difficult.
+Resolution: All dates were converted into a standard YYYY-MM-DD format to ensure consistency and easy querying.
+
+### Decision 2 – Handling NULL Values
+Problem: Some records had missing values in important fields like product category or store location.
+Resolution: Missing values were either filled with default values like 'Unknown' or removed if the data was not useful.
+
+### Decision 3 – Category Standardization
+Problem: Product categories were inconsistent (e.g., "electronics", "Electronics", "ELECTRONICS").
+Resolution: All category values were standardized into a single format (e.g., "Electronics") to maintain uniformity and improve grouping accuracy.

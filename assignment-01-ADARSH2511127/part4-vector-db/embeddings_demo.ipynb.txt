@@ -1,0 +1,66 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "source": [
+    "# Install library\n",
+    "!pip install sentence-transformers"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "source": [
+    "from sentence_transformers import SentenceTransformer\n",
+    "from sklearn.metrics.pairwise import cosine_similarity\n",
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "source": [
+    "# 10 sentences (3 topics)\n",
+    "sentences = [\n",
+    "    'The batsman scored a century in the match',\n",
+    "    'The bowler took three wickets in one over',\n",
+    "    'The team won the cricket tournament',\n",
+    "    'Cooking pasta requires boiling water first',\n",
+    "    'Add spices to enhance the flavor of food',\n",
+    "    'Baking a cake needs proper measurements',\n",
+    "    'Cybersecurity protects systems from attacks',\n",
+    "    'Strong passwords prevent unauthorized access',\n",
+    "    'Hackers try to exploit system vulnerabilities',\n",
+    "    'Firewalls help secure network traffic'\n",
+    "]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "source": [
+    "# Load model\n",
+    "model = SentenceTransformer('all-MiniLM-L6-v2')\n",
+    "embeddings = model.encode(sentences)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "source": [
+    "# Cosine similarity matrix\n",
+    "similarity_matrix = cosine_similarity(embeddings)\n",
+    "print(similarity_matrix)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "source": [
+    "# Query similarity\n",
+    "query = 'The bowler took three wickets in one over'\n",
+    "query_embedding = model.encode([query])\n",
+    "scores = cosine_similarity(query_embedding, embeddings)[0]\n",
+    "\n",
+    "top_indices = np.argsort(scores)[-2:][::-1]\n",
+    "for i in top_indices:\n",
+    "    print(sentences[i], scores[i])"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+### Storage Systems
+
+The architecture uses multiple storage systems to meet different requirements of the hospital system. A Data Lake is used to store raw data such as ICU device streams, logs, and unstructured medical reports. This allows handling large volumes of diverse data efficiently.
+
+A Data Warehouse is used to store cleaned and structured data such as patient history, billing records, and hospital reports. This supports analytical tasks like generating monthly reports and cost analysis.
+
+For real-time data, streaming systems are used to collect and process ICU vitals continuously. Additionally, a relational database (OLTP system) is used for day-to-day operations like patient records and transactions, ensuring data consistency and reliability.
+
+For AI-related tasks, embeddings and vector storage are used to support natural language queries and similarity-based search in patient records.
+
+
+## OLTP vs OLAP Boundary
+
+The OLTP system is responsible for handling real-time transactional operations such as patient registration, treatment updates, and billing. This system ensures high consistency and fast updates.
+
+The OLAP system begins at the Data Warehouse, where data is cleaned, transformed, and structured for analysis. The Data Warehouse is used for reporting, trend analysis, and decision-making.
+
+The boundary between OLTP and OLAP lies at the data integration layer, where data from transactional systems is extracted, transformed, and loaded into the Data Warehouse for analytical processing.
+
+
+## Trade-offs
+
+One significant trade-off in this architecture is the complexity of managing multiple systems such as Data Lake, Data Warehouse, and streaming pipelines. This increases system design and maintenance effort.
+
+To mitigate this, proper data pipelines and automation tools can be used to manage data flow efficiently. Using unified platforms or orchestration tools can reduce complexity and improve system reliability.
+
+Another trade-off is latency between real-time and analytical systems. While real-time systems provide immediate data, analytical systems may have slight delays. This can be managed by using near real-time data processing techniques.

@@ -1,0 +1,38 @@
+[
+  {
+    "product_id": 101,
+    "name": "Laptop",
+    "category": "Electronics",
+    "price": 60000,
+    "specs": {
+      "brand": "HP",
+      "warranty": "1 year",
+      "voltage": "220V"
+    }
+  },
+  {
+    "product_id": 102,
+    "name": "T-Shirt",
+    "category": "Clothing",
+    "price": 800,
+    "details": {
+      "size": "M",
+      "color": "Black",
+      "material": "Cotton"
+    }
+  },
+  {
+    "product_id": 103,
+    "name": "Milk",
+    "category": "Groceries",
+    "price": 60,
+    "info": {
+      "expiry_date": "2024-12-30",
+      "weight": "1L",
+      "nutrition": {
+        "calories": 150,
+        "protein": "8g"
+      }
+    }
+  }
+]
